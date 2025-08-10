@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodor Timer</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100%;
+        height: auto;
+        background-color: #ddd;
+        padding-top: 50px;
+        font-family: sans-serif;
+      }
+
+      .main {
+        width: 300px;
+        height: auto;
+        background-color: rgba(0, 0, 0, 0.1);
+        margin: 0 auto 30px;
+        border-radius: 4px;
+      }
+
+      .heading {
+        font-size: 3rem;
+        font-weight: bold;
+        padding-bottom: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 6rem;
+      }
+
+      button {
+        cursor: pointer;
+        display: block;
+        width: 100px;
+        text-align: center;
+        margin: 5px auto;
+        padding: 10px 15px;
+        background-color: #333;
+        color: #eee;
+        border-radius: 3px;
+        border: none;
+      }
+
+      button:hover {
+        background-color: #444;
+        color: #fff;
+        transition: 0.6s;
+      }
+
+    </style>
+  </head>
+  <body>
+    <h1 class="heading">Pomodoro Timer</h1>
+    <div class="main">
+      <h1><span id="hours"></span>:<span id="minutes"></span></h1>
+    </div>
+    <button id="play">Play</button>
+    <button id="stop">Stop</button>
+
+    <script>
+      const hours = document.querySelector("#hours");
+      const minutes = document.querySelector("#minutes");
+      const btnPlay = document.querySelector("#play");
+      const btnStop = document.querySelector("#stop");
+      const h1 = document.querySelector("h1");
+
+      let count;
+      let startHours = 24;
+      let startMinutes = 59;
+
+      hours.textContent = startHours + 1;
+      minutes.textContent = `0${startMinutes - startMinutes}`;
+
+      function playTimer() {
+        count ??= setInterval(() => {
+          if (startMinutes >= 10) {
+            minutes.textContent = startMinutes;
+          } else {
+            minutes.textContent = `0${startMinutes}`;
+          }
+
+          if (startHours >= 10) {
+            hours.textContent = startHours;
+          } else {
+            hours.textContent = `0${startHours}`;
+          }
+
+          if (startMinutes < 1) {
+            startMinutes = 60;
+            startHours--;
+          }
+
+          if (startHours < 0) {
+            h1.style.color = "#ea4343";
+            clearInterval(count);
+          }
+
+          startMinutes--;
+        }, 1000);
+      }
+
+      function stopTimer() {
+        clearInterval(count);
+      }
+
+      btnPlay.addEventListener("click", playTimer);
+      btnStop.addEventListener("click", stopTimer);
+    </script>
+  </body>
+</html>
